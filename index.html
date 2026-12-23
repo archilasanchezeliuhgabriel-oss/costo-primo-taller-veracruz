@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#3B0D45" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>ADO · Taller Veracruz (MXVZTA04)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/app.css" />
+</head>
+<body>
+  <!-- ENCABEZADO ADO -->
+  <header class="ado-hero">
+    <div class="ado-hero-inner">
+      <div class="ado-brand-row">
+        <div class="ado-logo-pill" aria-label="ADO MXVZTA04">
+          <svg width="22" height="16" viewBox="0 0 28 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M2 16L10.5 4H26L19.5 9.5H12.5L8 16H2Z" fill="#FFFFFF"/>
+            <path d="M11.5 16L15 11.5H24.5L21.5 16H11.5Z" fill="#FFD1CF"/>
+          </svg>
+          <span class="ado-wordmark">ADO</span>
+          <span class="ado-taller-code">MXVZTA04</span>
+        </div>
+
+        <div class="ado-title-stack">
+          <h1>Taller Veracruz</h1>
+          <div class="ado-meta-line" id="hdr-meta">Cargando...</div>
+        </div>
+      </div>
+
+      <!-- Filtros Globales -->
+      <div class="ado-search-bar" role="region" aria-label="Filtros">
+        <div class="ado-filter-slot">
+          <div class="slot-body">
+            <label for="sel-month">Mes</label>
+            <select id="sel-month"></select>
+          </div>
+        </div>
+
+        <div class="slot-divider"></div>
+
+        <div class="ado-filter-slot">
+          <div class="slot-body">
+            <label for="sel-brand">Marca</label>
+            <select id="sel-brand">
+              <option value="ALL">Todas las Marcas</option>
+              <option value="ADO">ADO</option>
+              <option value="AU (DIRECTO)">AU (DIRECTO)</option>
+              <option value="AU (INTERMEDIO)">AU (INTERMEDIO)</option>
+              <option value="TEPER">TEPER</option>
+              <option value="AUTOTUR">AUTOTUR</option>
+              <option value="TURIBUS">TURIBUS</option>
+              <option value="TAXI AEROPUERTO">TAXI AEROPUERTO</option>
+              <option value="TRS">TRS</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="ado-cta-slot">
+          <button class="btn-ado-cta" id="btn-export-month-pack" title="Descargar resumen en Excel">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span class="cta-full-txt">Descargar Excel</span>
+            <span class="cta-short-txt">Excel</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MENÚ SUPERIOR (ESCRITORIO) -->
+  <nav class="desktop-nav" aria-label="Secciones">
+    <div class="desktop-nav-inner">
+      <button class="tab-btn active" data-tab="tab-costo-primo">Costo Primo</button>
+      <button class="tab-btn" data-tab="tab-preventivos">Preventivos (WM)</button>
+      <button class="tab-btn" data-tab="tab-grupos-pareto">Unidades y Grupos</button>
+      <button class="tab-btn" data-tab="tab-taller-ext">Taller Externo</button>
+      <button class="tab-btn" data-tab="tab-garantias">
+        Garantías <span class="tab-badge" id="badge-warranties">0</span>
+      </button>
+      <button class="tab-btn" data-tab="tab-accidentes">
+        Accidentes <span class="tab-badge" id="badge-accidents">0</span>
+      </button>
+      <button class="tab-btn" data-tab="tab-reportes-base">Reportes Excel</button>
+    </div>
+  </nav>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="main-stage">
+    <!-- ==================== 1. COSTO PRIMO ==================== -->
+    <section class="tab-panel active" id="tab-costo-primo">
+      <div class="kpi-strip" id="kpi-costo-primo"></div>
+
+      <!-- Gráficas Visuales Principales -->
+      <div class="bento-2">
+        <article class="surface-sheet">
+          <div class="sheet-head">
+            <div class="sheet-titles">
+              <h3 class="sheet-title">Presupuesto vs Gasto Real por Marca</h3>
+            </div>
+            <div class="sheet-actions">
+              <button class="chip-btn chip-vector" data-chart="chart-cp-brands" data-fmt="svg">SVG</button>
+              <button class="chip-btn chip-vector" data-chart="chart-cp-brands" data-fmt="eps">EPS</button>
+            </div>
+          </div>
+          <div class="sheet-body chart-pad">
+            <div id="chart-cp-brands" class="chart-box"></div>
+          </div>
+        </article>
+
+        <article class="surface-sheet">
+          <div class="sheet-head">
+            <div class="sheet-titles">
+              <h3 class="sheet-title">Ritmo Diario de Refacciones</h3>
+            </div>
+            <div class="sheet-actions">
+              <select id="sel-fan-brand" class="pill-select">
+                <option value="TOTAL TALLER">TOTAL TALLER</option>
+                <option value="ADO">ADO</option>
+                <option value="AU (DIRECTO)">AU (DIRECTO)</option>
+                <option value="AU (INTERMEDIO)">AU (INTERMEDIO)</option>
+                <option value="TEPER">TEPER</option>
+                <option value="AUTOTUR">AUTOTUR</option>
+                <option value="TURIBUS">TURIBUS</option>
+                <option value="TAXI AEROPUERTO">TAXI AEROPUERTO</option>
+                <option value="TRS">TRS</option>
+              </select>
+              <button class="chip-btn chip-vector" data-chart="chart-fan" data-fmt="svg">SVG</button>
+              <button class="chip-btn chip-vector" data-chart="chart-fan" data-fmt="eps">EPS</button>
+            </div>
+          </div>
+          <div class="sheet-body chart-pad">
+            <div id="chart-fan" class="chart-box"></div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Tabla / Tarjetas Costo Primo -->
+      <article class="surface-sheet">
+        <div class="sheet-head">
+          <div class="sheet-titles">
+            <h2 class="sheet-title" id="cp-table-title">Costo Primo por Marca</h2>
+          </div>
+          <div class="sheet-actions">
+            <button class="chip-btn only-mobile-btn" id="btn-toggle-cp-view">Ver tabla completa</button>
+            <button class="chip-btn chip-excel" id="btn-xlsx-cp">Excel</button>
+          </div>
+        </div>
+
+        <div id="mob-cp-cards" class="mob-cards-list"></div>
+
+        <div id="wrap-cp-table" class="table-edge-wrap desktop-default-table">
+          <table class="ado-table sticky-col" id="tbl-costo-primo"></table>
+        </div>
+      </article>
+
+      <!-- Comparativo Mensual del Año y Disponible Diario -->
+      <div class="bento-2">
+        <article class="surface-sheet">
+          <div class="sheet-head">
+            <div class="sheet-titles">
+              <h3 class="sheet-title">Gasto Mensual de Refacciones en el Año</h3>
+            </div>
+            <div class="sheet-actions">
+              <button class="chip-btn chip-vector" data-chart="chart-annual-budget" data-fmt="svg">SVG</button>
+              <button class="chip-btn chip-vector" data-chart="chart-annual-budget" data-fmt="eps">EPS</button>
+              <button class="chip-btn chip-excel" id="btn-xlsx-annual">Excel</button>
+            </div>
+          </div>
+          <div class="sheet-body chart-pad">
+            <div id="chart-annual-budget" class="chart-box"></div>
+          </div>
+        </article>
+
+        <article class="surface-sheet">
+          <div class="sheet-head">
+            <div class="sheet-titles">
+              <h3 class="sheet-title">Disponible por Día y Cierre Estimado</h3>
+            </div>
+            <div class="sheet-actions">
+              <button class="chip-btn chip-excel" id="btn-xlsx-forecast">Excel</button>
+            </div>
+          </div>
+          <div class="table-edge-wrap">
+            <table class="ado-table sticky-col" id="tbl-forecast"></table>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== 2. PREVENTIVOS (WM) ==================== -->
+    <section class="tab-panel" id="tab-preventivos">
+      <div class="kpi-strip kpi-strip-3" id="kpi-preventivos"></div>
+
+      <!-- Gráficas Visuales WM -->
+      <div class="bento-2">
+        <article class="surface-sheet">
+          <div class="sheet-head">
+            <div class="sheet-titles">
+              <h3 class="sheet-title">Unidades con WM por Marca vs Meses Anteriores</h3>
+            </div>
+            <div class="sheet-actions">
+              <button class="chip-btn chip-vector" data-chart="chart-wm-brands" data-fmt="svg">SVG</button>
+              <button class="chip-btn chip-vector" data-chart="chart-wm-brands" data-fmt="eps">EPS</button>
+            </div>
+          </div>
+          <div class="sheet-body chart-pad">
+            <div id="chart-wm-brands" class="chart-box"></div>
+          </div>
+        </article>
+
+        <article class="surface-sheet">
+          <div class="sheet-head">
+            <div class="sheet-titles">
+              <h3 class="sheet-title" id="wm-monthly-chart-title">Gasto y Unidades WM por Mes</h3>
+            </div>
+            <div class="sheet-actions">
+              <button class="chip-btn chip-vector" data-chart="chart-prev-monthly" data-fmt="svg">SVG</button>
+              <button class="chip-btn chip-vector" data-chart="chart-prev-monthly" data-fmt="eps">EPS</button>
+            </div>
+          </div>
+          <div class="sheet-body chart-pad">
+            <div id="chart-prev-monthly" class="chart-box"></div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Resumen WM por Marca comparando con meses anteriores -->
+      <article class="surface-sheet">
+        <div class="sheet-head">
+          <div class="sheet-titles">
+            <h2 class="sheet-title" id="wm-brand-table-title">Preventivos (WM) por Marca</h2>
+          </div>
+          <div class="sheet-actions">
+            <button class="chip-btn chip-excel" id="btn-xlsx-wm-brands">Excel</button>
+          </div>
+        </div>
+
+        <div id="mob-wm-cards" class="mob-cards-list"></div>
+
+        <div class="table-edge-wrap desktop-default-table">
+          <table class="ado-table sticky-col" id="tbl-wm-brands"></table>
+        </div>
+      </article>
+
+      <!-- Detalle desplegable limpio: Autobuses con WM y Calculadora rápida -->
+      <div class="bento-2">
+        <article class="surface-sheet">
+          <div class="sheet-head">
+            <div class="sheet-titles">
+              <h3 class="sheet-title">Autobuses con Orden WM en el Mes</h3>
+            </div>
+            <div class="sheet-actions">
+              <button class="chip-btn chip-excel" id="btn-xlsx-wm-units">Excel</button>
+            </div>
+          </div>
+          <div class="table-edge-wrap" style="max-height:360px;overflow-y:auto;">
+            <table class="ado-table sticky-col" id="tbl-wm-units"></table>
+          </div>
+        </article>
+
+        <article class="surface-sheet">
+          <div class="sheet-head">
+            <div class="sheet-titles">
+              <h3 class="sheet-title">Estimar Costo de Preventivos (WM)</h3>
+            </div>
+          </div>
+          <div class="sheet-body">
+            <div class="ado-sim-card">
+              <div class="sim-inputs">
+                <div class="f-control">
+                  <label for="sim-brand">Marca</label>
+                  <select id="sim-brand">
+                    <option value="TOTAL TALLER">Promedio Taller</option>
+                    <option value="ADO">ADO</option>
+                    <option value="AU (DIRECTO)">AU (DIRECTO)</option>
+                    <option value="AU (INTERMEDIO)">AU (INTERMEDIO)</option>
+                    <option value="TEPER">TEPER</option>
+                    <option value="AUTOTUR">AUTOTUR</option>
+                    <option value="TURIBUS">TURIBUS</option>
+                    <option value="TRS">TRS</option>
+                  </select>
+                </div>
+                <div class="f-control">
+                  <label for="sim-buses">Unidades a programar</label>
+                  <input type="number" id="sim-buses" min="0" max="500" value="45" inputmode="numeric" />
+                </div>
+              </div>
+              <div id="sim-result" class="sim-output"></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== 3. UNIDADES Y GRUPOS (SOLO REFACCIONES WI,WL,WN,WG,WR,W2,WE) ==================== -->
+    <section class="tab-panel" id="tab-grupos-pareto">
+      <div class="kpi-strip kpi-strip-3" id="kpi-grupos"></div>
+
+      <!-- Grupos Mecánicos y Grupos Autónomos -->
+      <div class="bento-2">
+        <article class="surface-sheet">
+          <div class="sheet-head">
+            <div class="sheet-titles">
+              <h3 class="sheet-title">Gasto por Grupo Mecánico (1 al 12)</h3>
+            </div>
+            <div class="sheet-actions">
+              <button class="chip-btn chip-vector" data-chart="chart-gmec" data-fmt="svg">SVG</button>
+              <button class="chip-btn chip-vector" data-chart="chart-gmec" data-fmt="eps">EPS</button>
+              <button class="chip-btn chip-excel" id="btn-xlsx-gmec">Excel</button>
+            </div>
+          </div>
+          <div class="sheet-body chart-pad">
+            <div id="chart-gmec" class="chart-box"></div>
+          </div>
+        </article>
+
+        <article class="surface-sheet">
+          <div class="sheet-head">
+            <div class="sheet-titles">
+              <h3 class="sheet-title">Gasto por Especialidad / Grupo Autónomo</h3>
+            </div>
+            <div class="sheet-actions">
+              <button class="chip-btn chip-vector" data-chart="chart-gaut" data-fmt="svg">SVG</button>
+              <button class="chip-btn chip-vector" data-chart="chart-gaut" data-fmt="eps">EPS</button>
+              <button class="chip-btn chip-excel" id="btn-xlsx-gaut">Excel</button>
+            </div>
+          </div>
+          <div class="sheet-body chart-pad">
+            <div id="chart-gaut" class="chart-box"></div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Unidades con Mayor Gasto en Refacciones por Marca -->
+      <article class="surface-sheet">
+        <div class="sheet-head">
+          <div class="sheet-titles">
+            <h2 class="sheet-title">Unidades con Mayor Gasto en Refacciones por Marca</h2>
+          </div>
+          <div class="sheet-actions wrap-mobile">
+            <select id="sel-top-units-brand" class="pill-select">
+              <option value="ADO">ADO</option>
+              <option value="AU (DIRECTO)">AU (DIRECTO)</option>
+              <option value="AU (INTERMEDIO)">AU (INTERMEDIO)</option>
+              <option value="TEPER">TEPER</option>
+              <option value="AUTOTUR">AUTOTUR</option>
+              <option value="TURIBUS">TURIBUS</option>
+              <option value="TAXI AEROPUERTO">TAXI AEROPUERTO</option>
+              <option value="TRS">TRS</option>
+            </select>
+            <button class="chip-btn chip-vector" data-chart="chart-brand-units" data-fmt="svg">SVG</button>
+            <button class="chip-btn chip-vector" data-chart="chart-brand-units" data-fmt="eps">EPS</button>
+            <button class="chip-btn chip-excel" id="btn-xlsx-brand-units">Excel</button>
+          </div>
+        </div>
+        <div class="sheet-body chart-pad">
+          <div id="chart-brand-units" class="chart-box"></div>
+        </div>
+        <div class="table-edge-wrap">
+          <table class="ado-table sticky-col" id="tbl-brand-units"></table>
+        </div>
+      </article>
+
+      <!-- Refacciones de Mayor Gasto -->
+      <article class="surface-sheet">
+        <div class="sheet-head">
+          <div class="sheet-titles">
+            <h2 class="sheet-title">Refacciones de Mayor Consumo en el Mes</h2>
+          </div>
+          <div class="sheet-actions wrap-mobile">
+            <select id="sel-pareto-mode" class="pill-select">
+              <option value="PARTS">Refacciones más costosas</option>
+              <option value="BUSES">Autobuses con mayor gasto</option>
+              <option value="TYPES">Gasto por tipo de autobús</option>
+            </select>
+            <button class="chip-btn chip-vector" data-chart="chart-pareto" data-fmt="svg">SVG</button>
+            <button class="chip-btn chip-vector" data-chart="chart-pareto" data-fmt="eps">EPS</button>
+            <button class="chip-btn chip-excel" id="btn-xlsx-pareto">Excel</button>
+          </div>
+        </div>
+        <div class="sheet-body chart-pad">
+          <div id="chart-pareto" class="chart-box tall"></div>
+        </div>
+        <div class="table-edge-wrap">
+          <table class="ado-table sticky-col" id="tbl-pareto"></table>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== 4. TALLER EXTERNO (ANÁLISIS SEPARADO) ==================== -->
+    <section class="tab-panel" id="tab-taller-ext">
+      <div class="kpi-strip kpi-strip-3" id="kpi-taller-ext"></div>
+
+      <div class="bento-2">
+        <article class="surface-sheet">
+          <div class="sheet-head">
+            <div class="sheet-titles">
+              <h3 class="sheet-title">Taller Externo por Marca: Presupuesto vs Real</h3>
+            </div>
+            <div class="sheet-actions">
+              <button class="chip-btn chip-vector" data-chart="chart-te-brands" data-fmt="svg">SVG</button>
+              <button class="chip-btn chip-vector" data-chart="chart-te-brands" data-fmt="eps">EPS</button>
+              <button class="chip-btn chip-excel" id="btn-xlsx-te-brands">Excel</button>
+            </div>
+          </div>
+          <div class="sheet-body chart-pad">
+            <div id="chart-te-brands" class="chart-box"></div>
+          </div>
+        </article>
+
+        <article class="surface-sheet">
+          <div class="sheet-head">
+            <div class="sheet-titles">
+              <h3 class="sheet-title">Trabajos Externos de Mayor Gasto</h3>
+            </div>
+            <div class="sheet-actions">
+              <button class="chip-btn chip-vector" data-chart="chart-te-jobs" data-fmt="svg">SVG</button>
+              <button class="chip-btn chip-vector" data-chart="chart-te-jobs" data-fmt="eps">EPS</button>
+            </div>
+          </div>
+          <div class="sheet-body chart-pad">
+            <div id="chart-te-jobs" class="chart-box"></div>
+          </div>
+        </article>
+      </div>
+
+      <div class="bento-2">
+        <article class="surface-sheet">
+          <div class="sheet-head">
+            <div class="sheet-titles">
+              <h3 class="sheet-title">Resumen Taller Externo por Marca</h3>
+            </div>
+          </div>
+          <div class="table-edge-wrap">
+            <table class="ado-table sticky-col" id="tbl-te-brands"></table>
+          </div>
+        </article>
+
+        <article class="surface-sheet">
+          <div class="sheet-head">
+            <div class="sheet-titles">
+              <h3 class="sheet-title">Unidades con Mayor Gasto en Taller Externo</h3>
+            </div>
+            <div class="sheet-actions">
+              <button class="chip-btn chip-excel" id="btn-xlsx-te-units">Excel</button>
+            </div>
+          </div>
+          <div class="table-edge-wrap" style="max-height:380px;overflow-y:auto;">
+            <table class="ado-table sticky-col" id="tbl-te-units"></table>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== 5. GARANTÍAS (< 1 AÑO) ==================== -->
+    <section class="tab-panel" id="tab-garantias">
+      <div class="kpi-strip kpi-strip-3" id="kpi-garantias"></div>
+
+      <article class="surface-sheet">
+        <div class="sheet-head">
+          <div class="sheet-titles">
+            <h2 class="sheet-title">Refacciones con Menos de 1 Año de Duración</h2>
+          </div>
+          <div class="sheet-actions wrap-mobile">
+            <select id="sel-warranty-mode" class="pill-select">
+              <option value="NO_TIRES">Todas &ge; $2,000 (Sin Llantas)</option>
+              <option value="DIRECT_CONFIRMED">Solo Garantías Directas</option>
+              <option value="VALIDATE_POS">Por Validar Posición</option>
+              <option value="CRITICAL_ONLY">Componentes Mayores</option>
+              <option value="ALL_WITH_TIRES">Incluir Llantas</option>
+            </select>
+            <input type="search" id="inp-warranty-search" class="pill-input" placeholder="Buscar unidad o pieza..." />
+            <button class="chip-btn chip-excel" id="btn-xlsx-warranties">Excel</button>
+          </div>
+        </div>
+        <div class="table-edge-wrap">
+          <table class="ado-table sticky-col" id="tbl-warranties"></table>
+        </div>
+      </article>
+
+      <article class="surface-sheet">
+        <div class="sheet-head">
+          <div class="sheet-titles">
+            <h3 class="sheet-title">Garantías por Familia de Componente</h3>
+          </div>
+          <div class="sheet-actions">
+            <button class="chip-btn chip-vector" data-chart="chart-warranties" data-fmt="svg">SVG</button>
+            <button class="chip-btn chip-vector" data-chart="chart-warranties" data-fmt="eps">EPS</button>
+          </div>
+        </div>
+        <div class="sheet-body chart-pad">
+          <div id="chart-warranties" class="chart-box"></div>
+        </div>
+      </article>
+
+      <article class="surface-sheet">
+        <div class="sheet-head">
+          <div class="sheet-titles">
+            <h2 class="sheet-title">Último Cargo de Componentes de Alto Costo</h2>
+          </div>
+          <div class="sheet-actions wrap-mobile">
+            <input type="search" id="inp-catalog-search" class="pill-input" placeholder="Código, pieza o unidad..." />
+            <button class="chip-btn chip-excel" id="btn-xlsx-catalog">Excel</button>
+          </div>
+        </div>
+        <div class="table-edge-wrap" style="max-height:420px;overflow-y:auto;">
+          <table class="ado-table sticky-col" id="tbl-expensive-catalog"></table>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== 6. ACCIDENTES ==================== -->
+    <section class="tab-panel" id="tab-accidentes">
+      <div class="kpi-strip" id="kpi-accidentes"></div>
+
+      <article class="surface-sheet">
+        <div class="sheet-head">
+          <div class="sheet-titles">
+            <h2 class="sheet-title">Piezas de Carrocería / Colisión en Presupuesto</h2>
+          </div>
+          <div class="sheet-actions">
+            <button class="chip-btn chip-excel" id="btn-xlsx-collisions">Excel</button>
+          </div>
+        </div>
+        <div class="table-edge-wrap">
+          <table class="ado-table sticky-col" id="tbl-collisions"></table>
+        </div>
+      </article>
+
+      <article class="surface-sheet">
+        <div class="sheet-head">
+          <div class="sheet-titles">
+            <h3 class="sheet-title">Bonificaciones y Traspasos a Accidente (WJ / WA)</h3>
+          </div>
+          <div class="sheet-actions">
+            <button class="chip-btn chip-excel" id="btn-xlsx-bonif">Excel</button>
+          </div>
+        </div>
+        <div class="table-edge-wrap">
+          <table class="ado-table sticky-col" id="tbl-bonificaciones"></table>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== 7. REPORTES EXCEL ==================== -->
+    <section class="tab-panel" id="tab-reportes-base">
+      <article class="surface-sheet">
+        <div class="sheet-head">
+          <div class="sheet-titles">
+            <h2 class="sheet-title">Descargar Archivos Completos en Excel</h2>
+          </div>
+          <div class="sheet-actions wrap-mobile" id="direct-downloads-bar">
+            <a class="chip-btn chip-excel" id="lnk-dl-cp" href="downloads/Costo_Primo_Ejecutivo_Actualizado.xlsx" download>Costo Primo (.xlsx)</a>
+            <a class="chip-btn chip-excel" id="lnk-dl-rr" href="downloads/ReporteRefacciones_Veracruz_2026.xlsx" download>Refacciones 2026 (.xlsx)</a>
+            <a class="chip-btn chip-excel" id="lnk-dl-te" href="downloads/ReporteTallerExternoVeracruz.xlsx" download>Taller Externo (.xlsx)</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="surface-sheet">
+        <div class="sheet-head">
+          <div class="sheet-titles">
+            <h2 class="sheet-title">Consulta de Movimientos</h2>
+          </div>
+          <div class="sheet-actions wrap-mobile">
+            <button class="chip-btn" id="btn-raw-clear">Limpiar</button>
+            <button class="chip-btn chip-excel" id="btn-xlsx-raw-filtered">Descargar Filtro (.xlsx)</button>
+          </div>
+        </div>
+        <div class="sheet-body">
+          <div class="raw-filters-grid">
+            <div class="f-control">
+              <label for="raw-source">Reporte</label>
+              <select id="raw-source">
+                <option value="RR">Refacciones Almacén</option>
+                <option value="TE">Taller Externo</option>
+              </select>
+            </div>
+            <div class="f-control">
+              <label for="raw-tior">Tipo de Orden</label>
+              <select id="raw-tior">
+                <option value="ALL">Todas</option>
+                <option value="BUDGET_ONLY">Solo Presupuesto</option>
+                <option value="WR">WR</option>
+                <option value="W2">W2</option>
+                <option value="WG">WG</option>
+                <option value="WM">WM</option>
+                <option value="WN">WN</option>
+                <option value="WE">WE</option>
+                <option value="WI">WI</option>
+                <option value="WL">WL</option>
+                <option value="WJ">WJ</option>
+                <option value="WA">WA</option>
+                <option value="WW">WW</option>
+                <option value="Y1">Y1</option>
+              </select>
+            </div>
+            <div class="f-control">
+              <label for="raw-gmec">Grupo Mecánico</label>
+              <select id="raw-gmec">
+                <option value="ALL">Todos (1–12)</option>
+                <option value="1">1 · Motor</option>
+                <option value="2">2 · Transmisión</option>
+                <option value="3">3 · Aire Acondicionado</option>
+                <option value="4">4 · Eléctrico</option>
+                <option value="5">5 · Dirección</option>
+                <option value="6">6 · Suspensión</option>
+                <option value="7">7 · Frenos</option>
+                <option value="8">8 · Llantas</option>
+                <option value="9">9 · Hojalatería</option>
+                <option value="10">10 · Pintura</option>
+                <option value="11">11 · Vestiduras</option>
+                <option value="12">12 · Telemática</option>
+              </select>
+            </div>
+            <div class="f-control">
+              <label for="raw-bus">Unidad</label>
+              <input type="search" id="raw-bus" placeholder="Ej. 1320, 607" />
+            </div>
+            <div class="f-control">
+              <label for="raw-search">Código / Pieza / Folio</label>
+              <input type="search" id="raw-search" placeholder="Buscar..." />
+            </div>
+            <div class="f-control">
+              <label for="raw-sign">Movimiento</label>
+              <select id="raw-sign">
+                <option value="ALL">Todos</option>
+                <option value="POS">Cargos (+)</option>
+                <option value="NEG">Bonificaciones (-)</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="raw-summary-banner" class="raw-totals-strip"></div>
+        </div>
+
+        <div class="table-edge-wrap">
+          <table class="ado-table sticky-col" id="tbl-raw-explorer"></table>
+        </div>
+
+        <div class="sheet-body">
+          <div class="pagination-bar">
+            <span id="raw-page-info"></span>
+            <div class="sheet-actions">
+              <button class="chip-btn" id="btn-raw-prev">Anterior</button>
+              <button class="chip-btn" id="btn-raw-next">Siguiente</button>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <!-- BARRA INFERIOR MÓVIL -->
+  <nav class="mobile-bottom-dock" aria-label="Menú móvil">
+    <button class="dock-item active" data-tab="tab-costo-primo">
+      <span class="dock-pill">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      </span>
+      <span class="dock-lbl">Costo</span>
+    </button>
+    <button class="dock-item" data-tab="tab-preventivos">
+      <span class="dock-pill">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+      </span>
+      <span class="dock-lbl">WM</span>
+    </button>
+    <button class="dock-item" data-tab="tab-grupos-pareto">
+      <span class="dock-pill">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      </span>
+      <span class="dock-lbl">Grupos</span>
+    </button>
+    <button class="dock-item" data-tab="tab-taller-ext">
+      <span class="dock-pill">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+      </span>
+      <span class="dock-lbl">Externo</span>
+    </button>
+    <button class="dock-item" data-tab="tab-garantias">
+      <span class="dock-pill">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <em class="dock-dot" id="mob-badge-war"></em>
+      </span>
+      <span class="dock-lbl">Garantías</span>
+    </button>
+    <button class="dock-item" data-tab="tab-accidentes">
+      <span class="dock-pill">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      </span>
+      <span class="dock-lbl">Accid.</span>
+    </button>
+    <button class="dock-item" data-tab="tab-reportes-base">
+      <span class="dock-pill">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
+      </span>
+      <span class="dock-lbl">Excel</span>
+    </button>
+  </nav>
+
+  <script src="assets/echarts.min.js"></script>
+  <script src="assets/xlsx.full.min.js"></script>
+  <script src="assets/vector_export.js"></script>
+  <script src="data/dashboard_summary.js"></script>
+  <!-- MONTH_DATA_SCRIPTS_START -->
+  <script src="data/month_2026_01.js"></script>
+  <script src="data/month_2026_02.js"></script>
+  <script src="data/month_2026_03.js"></script>
+  <script src="data/month_2026_04.js"></script>
+  <script src="data/month_2026_05.js"></script>
+  <script src="data/month_2026_06.js"></script>
+  <script src="data/month_2026_07.js"></script>
+  <script src="data/month_2026_08.js"></script>
+  <script src="data/month_2026_09.js"></script>
+  <script src="data/month_2026_10.js"></script>
+  <script src="data/month_2026_11.js"></script>
+  <script src="data/month_2026_12.js"></script>
+  <!-- MONTH_DATA_SCRIPTS_END -->
+  <script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1174 @@
+/* ==========================================================================
+   MOBILITY ADO (ado.com.mx) × GOOGLE PHOTOS EDGE-TO-EDGE DESIGN SYSTEM
+   Paleta oficial: Rojo ADO (#DA291C), Morado Portal ADO (#5F2167 / #3B0D45),
+   Superficies limpias de galería (#F6F4F8 / #FFFFFF) y tipografía geométrica.
+   ========================================================================== */
+
+:root {
+  --ado-red: #da291c;
+  --ado-red-dark: #b51d12;
+  --ado-red-soft: #fdecec;
+  --ado-plum: #5f2167;
+  --ado-plum-deep: #3b0d45;
+  --ado-plum-soft: #f3eaf5;
+  --ado-gold: #d97706;
+  --ado-gold-soft: #fef3c7;
+  --ado-teal: #0d9488;
+  --ado-teal-soft: #ccfbf1;
+
+  --canvas: #f5f3f7;
+  --surface: #ffffff;
+  --surface-subtle: #faf9fc;
+  --ink: #1a1221;
+  --ink-secondary: #584d63;
+  --ink-muted: #82768f;
+  --hairline: #e8e3ee;
+  --border-strong: #d5cde0;
+
+  --font-display: "Montserrat", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  --radius-xl: 22px;
+  --radius-lg: 16px;
+  --radius-md: 12px;
+  --radius-pill: 999px;
+
+  --shadow-float: 0 10px 30px -6px rgba(59, 13, 69, 0.16), 0 4px 12px -2px rgba(26, 18, 33, 0.06);
+  --shadow-card: 0 2px 10px rgba(59, 13, 69, 0.05), 0 1px 2px rgba(26, 18, 33, 0.04);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--canvas);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  background: var(--canvas);
+  color: var(--ink);
+  font-size: 13.5px;
+  line-height: 1.48;
+  overflow-x: hidden;
+}
+
+/* ==================== HERO PORTAL ADO.COM.MX ==================== */
+.ado-hero {
+  position: relative;
+  background: linear-gradient(128deg, var(--ado-plum-deep) 0%, var(--ado-plum) 54%, #8d1d3f 85%, var(--ado-red) 100%);
+  color: #ffffff;
+  padding: calc(16px + env(safe-area-inset-top, 0px)) 24px 36px;
+  overflow: visible;
+}
+
+.ado-hero-bg-accent {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 88% 18%, rgba(218, 41, 28, 0.36) 0%, transparent 46%),
+    radial-gradient(circle at 12% 90%, rgba(255, 255, 255, 0.08) 0%, transparent 40%);
+  pointer-events: none;
+}
+
+.ado-hero-inner {
+  position: relative;
+  max-width: 1520px;
+  margin: 0 auto;
+}
+
+.ado-brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.ado-logo-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--ado-red);
+  padding: 7px 14px 7px 11px;
+  border-radius: var(--radius-pill);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.24);
+}
+
+.ado-wing-mark {
+  display: inline-flex;
+  align-items: center;
+}
+
+.ado-wordmark {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 17px;
+  letter-spacing: 1px;
+  color: #ffffff;
+}
+
+.ado-taller-code {
+  font-size: 11px;
+  font-weight: 700;
+  background: rgba(0, 0, 0, 0.24);
+  color: #ffe4e2;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  letter-spacing: 0.5px;
+}
+
+.ado-title-stack {
+  flex: 1;
+  min-width: 240px;
+}
+
+.ado-title-stack h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+  color: #ffffff;
+}
+
+.ado-meta-line {
+  font-size: 12.2px;
+  color: rgba(255, 255, 255, 0.82);
+  margin-top: 2px;
+}
+
+.ado-live-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+}
+
+.live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.28);
+}
+
+/* ==================== BARRA FLOTANTE BUSCADOR ESTILO ADO.COM.MX ==================== */
+.ado-search-bar {
+  margin-top: 18px;
+  margin-bottom: -56px;
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: var(--radius-xl);
+  padding: 10px 14px;
+  box-shadow: var(--shadow-float);
+  border: 1px solid rgba(95, 33, 103, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  position: relative;
+  z-index: 30;
+}
+
+.ado-filter-slot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  padding: 4px 10px;
+  min-width: 0;
+}
+
+.slot-icon {
+  font-size: 19px;
+  background: var(--ado-plum-soft);
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.slot-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.slot-body label {
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--ado-plum);
+}
+
+.slot-body select {
+  appearance: none;
+  -webkit-appearance: none;
+  border: none;
+  background: transparent;
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--ink);
+  padding: 2px 18px 2px 0;
+  cursor: pointer;
+  outline: none;
+  width: 100%;
+  text-overflow: ellipsis;
+}
+
+.slot-divider {
+  width: 1px;
+  height: 34px;
+  background: var(--hairline);
+}
+
+.ado-cta-slot {
+  flex-shrink: 0;
+}
+
+.btn-ado-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--ado-red);
+  color: #ffffff;
+  border: none;
+  border-radius: var(--radius-pill);
+  padding: 12px 22px;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(218, 41, 28, 0.32);
+  transition: transform 0.14s ease, background 0.14s ease;
+}
+
+.btn-ado-cta:hover {
+  background: var(--ado-red-dark);
+  transform: translateY(-1px);
+}
+
+.cta-short-txt {
+  display: none;
+}
+
+/* ==================== NAVEGACIÓN PILLS EN WEB DESKTOP ==================== */
+.desktop-nav {
+  padding-top: 38px;
+  background: transparent;
+}
+
+.desktop-nav-inner {
+  max-width: 1520px;
+  margin: 0 auto;
+  padding: 8px 24px 4px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--surface);
+  color: var(--ink-secondary);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-pill);
+  padding: 8px 13px;
+  font-family: var(--font-sans);
+  font-size: 12.2px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.16s ease;
+  box-shadow: 0 1px 2px rgba(26, 18, 33, 0.03);
+}
+
+.tab-btn:hover {
+  border-color: var(--ado-plum);
+  color: var(--ado-plum);
+}
+
+.tab-btn.active {
+  background: var(--ado-plum);
+  color: #ffffff;
+  border-color: var(--ado-plum);
+  box-shadow: 0 4px 12px rgba(95, 33, 103, 0.26);
+}
+
+.tab-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1px 7px;
+  border-radius: var(--radius-pill);
+  font-size: 11px;
+  font-weight: 800;
+  background: var(--ado-red);
+  color: #ffffff;
+}
+
+/* ==================== ESCENARIO PRINCIPAL (WEB BENTO) ==================== */
+.main-stage {
+  max-width: 1520px;
+  margin: 14px auto 56px;
+  padding: 0 24px;
+}
+
+.tab-panel {
+  display: none;
+  animation: fadeSlide 0.18s ease-out;
+}
+
+.tab-panel.active {
+  display: block;
+}
+
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==================== TIRAS DE KPIs ==================== */
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.kpi-card {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  padding: 16px 18px;
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--hairline);
+  position: relative;
+  overflow: hidden;
+}
+
+.kpi-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--ado-plum);
+}
+
+.kpi-card.emerald::before { background: var(--ado-teal); }
+.kpi-card.amber::before { background: var(--ado-gold); }
+.kpi-card.crimson::before { background: var(--ado-red); }
+.kpi-card.navy::before { background: var(--ado-plum); }
+
+.kpi-label {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.45px;
+  color: var(--ink-secondary);
+}
+
+.kpi-value {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--ink);
+  margin: 6px 0 4px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.4px;
+}
+
+.kpi-sub {
+  font-size: 11.8px;
+  color: var(--ink-muted);
+  line-height: 1.35;
+}
+
+/* ==================== SHEETS / TARJETAS DE SUPERFICIE ==================== */
+.surface-sheet {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--hairline);
+  box-shadow: var(--shadow-card);
+  margin-bottom: 18px;
+  overflow: hidden;
+}
+
+.sheet-head {
+  padding: 15px 20px;
+  border-bottom: 1px solid var(--hairline);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.eyebrow-tag {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--ado-red);
+  margin-bottom: 2px;
+}
+
+.sheet-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--ink);
+  letter-spacing: -0.2px;
+}
+
+.sheet-sub {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+
+.sheet-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+
+.sheet-body {
+  padding: 16px 20px;
+}
+
+.sheet-body.chart-pad {
+  padding: 10px 14px 14px;
+}
+
+.bento-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+/* ==================== CHIPS Y CONTROLES ESTILO MATERIAL 3 / ADO ==================== */
+.chip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 13px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-subtle);
+  color: var(--ink);
+  text-decoration: none;
+  transition: all 0.14s ease;
+}
+
+.chip-btn:hover {
+  background: var(--ado-plum-soft);
+  border-color: var(--ado-plum);
+  color: var(--ado-plum);
+}
+
+.chip-vector {
+  background: var(--ado-plum-soft);
+  color: var(--ado-plum);
+  border-color: rgba(95, 33, 103, 0.22);
+}
+
+.chip-vector:hover {
+  background: var(--ado-plum);
+  color: #ffffff;
+}
+
+.chip-excel {
+  background: #ecfdf5;
+  color: #065f46;
+  border-color: #a7f3d0;
+}
+
+.chip-excel:hover {
+  background: #059669;
+  color: #ffffff;
+  border-color: #059669;
+}
+
+.pill-select, .pill-input {
+  padding: 6px 13px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+  outline: none;
+}
+
+.pill-select:focus, .pill-input:focus {
+  border-color: var(--ado-plum);
+}
+
+/* ==================== GRÁFICAS VECTORIALES ==================== */
+.chart-box {
+  width: 100%;
+  height: 380px;
+}
+
+.chart-box.tall {
+  height: 430px;
+}
+
+/* ==================== TABLAS CON PRIMERA COLUMNA FIJA EN MÓVIL ==================== */
+.mobile-scroll-hint {
+  display: none;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ado-plum);
+  background: var(--ado-plum-soft);
+  padding: 5px 14px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.table-edge-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+table.ado-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 12.4px;
+  font-variant-numeric: tabular-nums;
+}
+
+table.ado-table th {
+  background: var(--ado-plum-deep);
+  color: #ffffff;
+  font-weight: 700;
+  padding: 9px 11px;
+  text-align: left;
+  white-space: nowrap;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+table.ado-table th.group-th {
+  background: #280730;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 11px;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+table.ado-table th.num,
+table.ado-table td.num {
+  text-align: right;
+}
+
+table.ado-table th.center,
+table.ado-table td.center {
+  text-align: center;
+}
+
+table.ado-table td {
+  padding: 8px 11px;
+  border-bottom: 1px solid var(--hairline);
+  white-space: nowrap;
+  background: var(--surface);
+}
+
+table.ado-table tbody tr:hover td {
+  background: #faf7fc;
+}
+
+table.ado-table tr.total-row td {
+  background: var(--ado-plum-soft);
+  font-weight: 800;
+  color: var(--ado-plum-deep);
+  border-top: 2px solid var(--ado-plum);
+}
+
+table.ado-table tr.subroute-row td {
+  background: var(--surface-subtle);
+  color: var(--ink-secondary);
+  font-size: 11.7px;
+}
+
+/* Primera columna pegajosa para lectura cómoda con pulgar en celulares */
+table.ado-table.sticky-col th:first-child,
+table.ado-table.sticky-col td:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 4;
+  box-shadow: 2px 0 6px -2px rgba(26, 18, 33, 0.08);
+}
+
+table.ado-table.sticky-col thead tr:first-child th:first-child {
+  z-index: 6;
+}
+
+.expand-btn {
+  background: var(--ado-red-soft);
+  color: var(--ado-red);
+  border: 1px solid rgba(218, 41, 28, 0.3);
+  border-radius: 6px;
+  padding: 1px 7px;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  margin-right: 6px;
+}
+
+/* ==================== SEMÁFOROS Y VARIACIONES ==================== */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2.5px 9px;
+  border-radius: var(--radius-pill);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.pill-safe { background: var(--ado-teal-soft); color: #0f766e; }
+.pill-watch { background: var(--ado-gold-soft); color: #92400e; }
+.pill-risk { background: var(--ado-red-soft); color: var(--ado-red-dark); }
+.pill-info { background: var(--ado-plum-soft); color: var(--ado-plum); }
+
+.pos-var { color: var(--ado-red); font-weight: 700; }
+.neg-var { color: var(--ado-teal); font-weight: 700; }
+
+/* ==================== TARJETAS DE DIAGNÓSTICO IA ==================== */
+.recs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 12px;
+}
+
+.rec-item {
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: var(--surface-subtle);
+  border: 1px solid var(--hairline);
+  border-left: 4px solid var(--ado-plum);
+}
+
+.rec-item.critical { border-left-color: var(--ado-red); background: #fff8f8; }
+.rec-item.opportunity { border-left-color: var(--ado-teal); background: #f2fdfa; }
+.rec-item.warning { border-left-color: var(--ado-gold); background: #fffcf5; }
+
+.rec-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 12.8px;
+  margin-bottom: 4px;
+  color: var(--ink);
+}
+
+.rec-detail {
+  font-size: 12.2px;
+  color: var(--ink-secondary);
+}
+
+/* ==================== SIMULADOR Y FILTROS ==================== */
+.ado-sim-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 16px;
+  background: linear-gradient(90deg, var(--ado-plum-soft) 0%, #fdf4f5 100%);
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(95, 33, 103, 0.14);
+}
+
+.sim-inputs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.sim-output {
+  flex: 1;
+  min-width: 240px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.raw-filters-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.f-control label {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--ado-plum);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  margin-bottom: 4px;
+}
+
+.f-control input,
+.f-control select {
+  width: 100%;
+  padding: 8px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.raw-totals-strip {
+  padding: 10px 14px;
+  background: var(--ado-plum-soft);
+  border-radius: 10px;
+  font-weight: 700;
+  color: var(--ado-plum-deep);
+}
+
+.pagination-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+}
+
+/* ==================== DOCK INFERIOR MÓVIL (OCULTO EN DESKTOP) ==================== */
+.mobile-bottom-dock {
+  display: none;
+}
+
+/* Tarjetas móviles por marca (ocultas en escritorio por defecto) */
+.mob-cards-list {
+  display: none;
+}
+
+.only-mobile-btn {
+  display: none;
+}
+
+/* ==========================================================================
+   MODO TELÉFONO INTUITIVO (<= 880px)
+   ========================================================================== */
+@media (max-width: 880px) {
+  body {
+    padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .desktop-nav {
+    display: none;
+  }
+
+  .only-mobile-btn {
+    display: inline-flex;
+  }
+
+  .mob-cards-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px 14px 14px;
+  }
+
+  .mob-cards-list.hidden-mob {
+    display: none;
+  }
+
+  .desktop-default-table {
+    display: none;
+  }
+
+  .desktop-default-table.force-show-mob {
+    display: block;
+  }
+
+  .mob-brand-card {
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: 14px;
+    padding: 13px 14px;
+    box-shadow: 0 1px 4px rgba(26, 18, 33, 0.04);
+    cursor: pointer;
+    transition: border-color 0.15s ease;
+  }
+
+  .mob-brand-card.is-total {
+    background: var(--ado-plum-soft);
+    border-color: rgba(95, 33, 103, 0.25);
+  }
+
+  .mob-bc-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .mob-bc-name {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 14.5px;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .mob-bc-amount {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 15.5px;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .mob-bc-sub {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11.8px;
+    color: var(--ink-secondary);
+    margin-top: 3px;
+  }
+
+  .mob-prog-track {
+    position: relative;
+    height: 7px;
+    background: #ece8f0;
+    border-radius: 99px;
+    margin: 9px 0 8px;
+    overflow: hidden;
+  }
+
+  .mob-prog-fill {
+    height: 100%;
+    border-radius: 99px;
+  }
+
+  .mob-prog-marker {
+    position: absolute;
+    top: -2px;
+    bottom: -2px;
+    width: 2px;
+    background: #1a1221;
+    opacity: 0.65;
+  }
+
+  .mob-bc-mini-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    padding-top: 6px;
+    border-top: 1px dashed var(--hairline);
+    font-size: 11.3px;
+  }
+
+  .mob-bc-mini-grid span {
+    display: block;
+    color: var(--ink-muted);
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  .mob-bc-mini-grid strong {
+    color: var(--ink);
+    font-size: 12px;
+  }
+
+  .mob-bc-drawer {
+    display: none;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--hairline);
+    font-size: 12px;
+    color: var(--ink-secondary);
+  }
+
+  .mob-brand-card.open .mob-bc-drawer {
+    display: block;
+  }
+
+  .ado-hero {
+    position: sticky;
+    top: 0;
+    z-index: 90;
+    padding: calc(10px + env(safe-area-inset-top, 0px)) 12px 10px;
+    box-shadow: 0 2px 12px rgba(26, 18, 33, 0.22);
+  }
+
+  .ado-title-stack h1 {
+    font-size: 15.5px;
+  }
+
+  .ado-meta-line {
+    font-size: 11px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 92vw;
+  }
+
+  .ado-search-bar {
+    margin-top: 9px;
+    margin-bottom: 0;
+    padding: 7px 10px;
+    border-radius: 14px;
+    gap: 6px;
+  }
+
+  .ado-filter-slot {
+    padding: 2px 4px;
+  }
+
+  .slot-body label {
+    font-size: 9.5px;
+  }
+
+  .slot-body select {
+    font-size: 13px;
+    padding-right: 6px;
+  }
+
+  .slot-divider {
+    height: 26px;
+  }
+
+  .btn-ado-cta {
+    padding: 9px 14px;
+    font-size: 12px;
+  }
+
+  .cta-full-txt {
+    display: none;
+  }
+
+  .cta-short-txt {
+    display: inline;
+  }
+
+  .main-stage {
+    margin: 0 auto 24px;
+    padding: 0;
+    max-width: 100%;
+  }
+
+  /* Cuadrícula 2x2 visible de inmediato en teléfono (sin tener que adivinar ni deslizar) */
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding: 10px 10px 8px;
+    margin-bottom: 2px;
+  }
+
+  .kpi-card {
+    border-radius: 13px;
+    padding: 11px 12px;
+  }
+
+  .kpi-strip .kpi-card:nth-child(5) {
+    grid-column: 1 / -1;
+  }
+
+  .kpi-label {
+    font-size: 10px;
+  }
+
+  .kpi-value {
+    font-size: 17.5px;
+    margin: 3px 0 2px;
+  }
+
+  .kpi-sub {
+    font-size: 10.8px;
+  }
+
+  .bento-2 {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  /* Láminas Edge-to-Edge de 100% de ancho como el feed de Google Photos */
+  .surface-sheet {
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+    border-top: 1px solid var(--hairline);
+    border-bottom: 1px solid var(--hairline);
+    box-shadow: none;
+    margin-bottom: 8px;
+  }
+
+  .sheet-head {
+    padding: 13px 14px 11px;
+  }
+
+  .sheet-title {
+    font-size: 14.5px;
+  }
+
+  .sheet-body {
+    padding: 12px 14px;
+  }
+
+  .sheet-body.chart-pad {
+    padding: 6px 4px 10px;
+  }
+
+  .chart-box {
+    height: 310px;
+  }
+
+  .chart-box.tall {
+    height: 360px;
+  }
+
+  .mobile-scroll-hint {
+    display: block;
+  }
+
+  .wrap-mobile {
+    width: 100%;
+  }
+
+  .wrap-mobile .pill-select,
+  .wrap-mobile .pill-input {
+    flex: 1;
+    min-width: 130px;
+  }
+
+  .raw-filters-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  /* Barra Inferior Fija Edge-to-Edge estilo Google Photos (Material 3) */
+  .mobile-bottom-dock {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 120;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-top: 1px solid var(--hairline);
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
+    box-shadow: 0 -4px 18px rgba(26, 18, 33, 0.08);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .mobile-bottom-dock::-webkit-scrollbar {
+    display: none;
+  }
+
+  .dock-item {
+    appearance: none;
+    background: transparent;
+    border: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 2px 3px;
+    flex: 1 1 0;
+    min-width: 46px;
+    cursor: pointer;
+    color: var(--ink-secondary);
+    font-family: var(--font-sans);
+  }
+
+  .dock-pill {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 26px;
+    border-radius: var(--radius-pill);
+    font-size: 14px;
+    transition: background 0.18s ease, transform 0.15s ease;
+  }
+
+  .dock-lbl {
+    font-size: 9.4px;
+    font-weight: 600;
+    letter-spacing: -0.2px;
+    white-space: nowrap;
+  }
+
+  .dock-item.active {
+    color: var(--ado-red);
+  }
+
+  .dock-item.active .dock-pill {
+    background: var(--ado-red-soft);
+    transform: scale(1.04);
+  }
+
+  .dock-item.active .dock-lbl {
+    font-weight: 800;
+    color: var(--ado-red);
+  }
+
+  .dock-dot {
+    display: none;
+    position: absolute;
+    top: 3px;
+    right: 7px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--ado-red);
+    border: 1.5px solid #ffffff;
+  }
+
+  .dock-dot.visible {
+    display: block;
+  }
+}
